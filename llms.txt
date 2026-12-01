@@ -1,0 +1,20 @@
+# Helo
+
+> Helo records first-person video of licensed tradespeople doing real jobs — electrical, HVAC and plumbing work on live sites — and turns it into training data for AI labs and robotics teams. Helo is a pilot, now talking to partners about a first pilot. No buyer or school is a partner yet.
+
+Helo is a project of Coffee Creek Capital LLC. The operating contact is Troy Rosales, troyarosales1@gmail.com.
+The video section on the site shows an example of the finished format, not Helo footage — Helo has not filmed its own clips yet. Participants are paid; no pay rate is published. Buyer pricing is scoped on a discovery call; no fixed rate is quoted.
+
+## Pages
+
+- [Helo — home](https://helo-vancouvazs-projects.vercel.app/): What Helo is, what buyers get, how filming works, example format, contact
+- [For buyers](https://helo-vancouvazs-projects.vercel.app/#buyers): Tasks, capture, annotation and delivery, and how a pilot is scoped
+- [For schools and technicians](https://helo-vancouvazs-projects.vercel.app/#schools): How filming works in plain words, who can take part, consent and privacy
+- [Example format](https://helo-vancouvazs-projects.vercel.app/#example): What the finished format looks like — labelled as an example, not Helo footage
+- [Contact](https://helo-vancouvazs-projects.vercel.app/#contact): Troy Rosales, the operating contact for Helo
+- [Helo — full text](https://helo-vancouvazs-projects.vercel.app/llms-full.txt): The full text of this site in Markdown
+- [Helo on GitHub](https://github.com/vancouvaz/Helo): The public source code for this site
+
+## Optional
+
+- [Helo — sitemap](https://helo-vancouvazs-projects.vercel.app/sitemap.xml): Machine-readable list of the site's URLs
