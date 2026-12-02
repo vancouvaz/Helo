@@ -273,6 +273,20 @@ a:focus-visible, button:focus-visible {
 }
 .video-title { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
 .video-sub { margin: 0; color: #cbd5e1; font-size: 0.98rem; }
+.sample-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #0f172a;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 14px;
+}
+.video-caption {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
 .honest-label {
   border-left: 3px solid var(--accent);
   background: var(--accent-soft);
@@ -323,4 +337,50 @@ a:focus-visible, button:focus-visible {
   html { scroll-behavior: auto; }
   .btn, .card { transition: none; }
   .btn:hover, .card:hover { transform: none; }
+}
+
+/* Video modal — hidden until "Watch an example" is clicked */
+.video-modal[hidden] { display: none; }
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.75);
+}
+.video-modal-inner {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 52px 24px 24px;
+  box-shadow: var(--shadow-lg);
+}
+.video-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.video-modal-close:hover { color: var(--ink); }
+.video-modal .sample-video { margin-bottom: 12px; }
+.video-credit {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--faint);
+}
+.privacy-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 66ch;
 }

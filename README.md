@@ -1,24 +1,34 @@
 # Helo — website
 
-Single-page static site for Project Helo. No build step, no framework.
+Single-page static site for Helo Demo Inc. No build step, no framework.
 
 ## What it is
 
-A one-pager that speaks to both audiences, buyers first:
+A landing page for **trade contractors** (electrical, HVAC, and plumbing companies) as future customers of Helo's tools. Helo builds software and AI tools for the skilled trades.
 
-- **Hero / What Helo is** — first-person video of licensed tradespeople on real jobs, turned into training data for AI labs and robotics teams.
-- **For buyers** — tasks, capture, annotation & delivery, and how a pilot is scoped. No fixed price is quoted; pricing is scoped on a discovery call.
-- **For schools & technicians** — how filming works in plain language, who can take part, consent, privacy, paid participation (no specific rate stated — the JD pay line is still unresolved).
-- **Example format** — a clearly labelled placeholder. Helo has not filmed its own clips yet, so nothing here is presented as Helo footage.
-- **Contact** — Troy Rosales, troyarosales1@gmail.com, the operating contact.
+- **Hero** — "Built from how skilled work really gets done." Early access for electrical, HVAC, and plumbing teams.
+- **The problem** — skilled work is hard to teach and hard to check.
+- **What we're building** — step-by-step job guidance and work checks, hands-free on smart glasses, with an office view. Both in development.
+- **How it's built** — trained on first-person video of real trades work, with a consent/privacy line and a "Watch an example" button that opens the sample video in a pop-up (no autoplay).
+- **Who it's for** — electrical, HVAC, and plumbing contractors.
+- **Early access** — contact Troy Rosales, troyarosales1@gmail.com.
 
-## Honesty rules built into the copy
+## What this site is not
 
-- No school is listed as a partner, client or pilot site. No school has agreed to be one yet.
-- The company is not called “Helo Demo Inc.” — it is not formed. Footer: “Helo — a project of Coffee Creek Capital LLC.”
-- No buyer is claimed. The site says Helo is a pilot seeking partners, looking for one anchor pilot in 2027.
-- The video section label is: **“Example of the finished format — not Helo footage.”** Do not embed a Talos clip publicly — Talos free samples are CC BY-NC, internal-only. Only Verbose (CC BY 4.0), HubEgo-100K (CC BY 4.0) and Tradeye (Apache-2.0) are safe for outward-facing cuts, and only when labelled as third-party samples, not Helo’s.
-- No specific pay rate is stated anywhere.
+- Not a recruiting page for people to film.
+- Not for data buyers or schools. No buyer, training-data, annotation, or school content anywhere on the page.
+- No customer logos, testimonials, partner names, usage numbers, or claims the tools are live. The product is in development.
+- No device brand names — say "smart glasses", not a brand.
+- US spelling throughout.
+
+## Sample video
+
+The "Watch an example" pop-up plays a 30-second, 720p trim of Robots Dream's POV Residential Framing sample (framing_01), CC-BY-NC-4.0, hosted in the repo at `assets/framing-sample-30s.mp4` with a poster at `assets/framing-sample-poster.jpg`, served via jsDelivr. It is labeled "Illustrative framing sample" and credited as a sample, not Helo's own work. The full raw clip (432 MB) is at `~/workspace/helo/data/samples/robotsdream-framing/clips/framing_01.mp4` — do not upload the raw file to the repo.
+
+## Later
+
+- Swap in an email on a custom domain once one is set up, and move the site off the vercel.app address.
+- The company name on the site is Helo Demo Inc. Do not use any other entity name on the page.
 
 ## Preview locally
 
@@ -32,22 +42,15 @@ Or open `index.html` directly in a browser.
 
 ## Edit
 
-Edit `index.html` for copy and `styles.css` for design. Keep it one page, keep the copy short, keep the honesty labels in place.
+Edit `index.html` for copy and `styles.css` for design. Keep it one page, keep the copy short.
 
 ## Deploy on Vercel
 
-This repo is ready for Vercel as a static site — no build command needed.
-
-1. In Vercel: **Add New → Project → Import** this repo (`vancouvaz/helo-site`).
-2. Framework preset: **Other**. Build command: leave empty. Output directory: leave as the repo root.
-3. Deploy. Vercel will give it a `*.vercel.app` URL.
-4. Add a custom domain later in Vercel → Settings → Domains (buy the domain separately; do not buy one from inside Vercel until Nick approves the name).
+This repo is a static site — no build command needed. The Vercel project is `helo` (team "vancouvaz's projects"), live at https://helo-vancouvazs-projects.vercel.app. The Vercel GitHub App does not yet have access to this repo, so GitHub pushes do not auto-deploy — redeploy inline via the Vercel connector with the text files.
 
 ## Collaborating with Troy
 
 Troy does not have a GitHub username on file yet — do not guess it.
 
 Once his username is known, a repo admin (Nick) can add him at:
-GitHub repo → **Settings → Collaborators → Add people** → enter Troy’s GitHub username → send the invite.
-
-Troy can then edit in the browser (click a file → pencil icon → commit), or clone the repo and push a branch / open a pull request. Every change should keep the honesty rules above.
+GitHub repo → **Settings → Collaborators → Add people** → enter Troy's GitHub username → send the invite.

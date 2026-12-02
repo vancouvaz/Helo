@@ -1,93 +1,55 @@
-# Helo — Training data from real skilled work
+# Helo | Tools for the skilled trades
 
-Helo records first-person video of licensed tradespeople doing real jobs, and turns it into training data for AI teams. A pilot, now talking to partners.
+Helo builds software and AI tools for the skilled trades, using first-person footage of real trades work.
 
-Helo is a project of Coffee Creek Capital LLC. Helo is a pilot, seeking partners. No buyer or school is listed as a partner on this page.
+## Built from how skilled work really gets done.
 
-## What Helo is
+Helo builds software and AI tools for the skilled trades, using first-person footage of real trades work. Step-by-step job guidance and checks that work is done right, designed for technicians on site.
 
-Real skilled work, seen the way a worker sees it.
+Early access for electrical, HVAC, and plumbing teams.
 
-Helo records first-person video of licensed tradespeople doing real jobs — electrical, HVAC and plumbing work on live sites — and turns it into training data for AI labs and robotics teams.
+## Skilled work is hard to teach and hard to check.
 
-Not staged demos. Not chores. Real work, with the hand motion, steps and objects labelled, so machines can learn skilled handwork.
+- Getting new techs up to speed: Know-how lives with your most experienced people, and passing it on takes years of ride-alongs.
+- Quality varies from job to job: The same task gets done differently depending on who's on site.
+- Mistakes show up later: A missed step turns into a callback, a failed inspection, or a safety issue.
 
-A simple idea, done carefully: the best way to teach a machine a skilled trade is to watch a skilled person do it — from their point of view.
+## What we're building
 
-- Real jobs, not staged demos: Licensed technicians film paid jobs they already have scheduled, on real homes and job sites. No lab set-ups, no actors.
-- More than raw video: Each recording is labelled: hand and wrist motion, camera path, short action steps in plain language, and the tools and objects touched.
-- Consent first: Every clip has signed releases from the worker, the employer and the site owner before filming. Faces and private details are blurred.
+Tools that put your best technician's know-how in every tech's hands.
 
-## For buyers
+- Step-by-step job guidance: Walks techs through common jobs in order, from setup to final check.
+- Work checks: Helps confirm each step was done accurately and to code before the tech leaves the site.
 
-Helo is built for AI labs and robotics teams that train on human video. We start with a short discovery call, agree a pilot spec in writing, and only then film.
+On the job, hands-free:
 
-Tasks we focus on:
+- Smart glasses: Guidance appears in the tech's view and responds to voice, so their hands stay on the work.
+- Office view: Owners and leads can see which jobs were completed and checked, and where crews needed help.
 
-- Electrical — panel and breaker work, conduit runs, wire pulls, outlet and switch installs
-- HVAC — install and service work
-- Plumbing — rough-in and repair work
-- Also in scope: fire-alarm / low-voltage, and data-centre racking, cabling and power
+Both are in development, and early-access partners help shape what we build first.
 
-Capture:
+## Trained on real work, not manuals
 
-- Head-worn camera, from the worker's point of view
-- Video only — no audio is recorded
-- Complete multi-step jobs, not short clips
+Our tools learn from first-person video of skilled trades work, showing what the worker sees and how each step actually gets done, mistakes and corrections included.
 
-Annotation and delivery:
+Everyone filmed signs a consent and release form, and faces and personal details are blurred or removed.
 
-- Hand and wrist motion, camera path, action steps, plain-language captions, objects and contact
-- Trade-expert review, with sampled quality checks — failed samples go back for re-annotation
-- Training-ready delivery, in the format agreed with each buyer (including LeRobot)
-- Provenance pack per clip: worker release, employer approval, site consent, licence check, de-identification
+Watch an example: a sample video opens on request. Caption: "Illustrative framing sample". Sample footage from Robots Dream (POV Residential Framing), CC-BY-NC-4.0 — an illustrative sample, not Helo's own work.
 
-Pilot:
+## Built for trade contractors
 
-Scope, tasks, hours and acceptance criteria are agreed before filming. Pricing is scoped on the discovery call — we don't quote a fixed rate before we know the spec.
+- Electrical contractors
+- HVAC install and service companies
+- Plumbing contractors
 
-We're looking for one anchor pilot in 2027. If you train on human video and need skilled trades coverage, talk to us.
+We focus on electrical, HVAC, and plumbing work.
 
-## For schools and technicians
+## Help shape the first version
 
-Helo makes AI training data from skilled handwork. Here is the whole thing, in plain words.
-
-How filming works:
-
-1. You do a real job: A job you already have scheduled. We don't ask you to stage work or pretend.
-2. A small camera records what your hands do: A head-worn camera films from your point of view. Video only — no audio, no conversation recorded.
-3. We label it, and blur private details: We add labels for the steps, tools and hand movements. Faces, addresses, screens and paperwork are blurred before anything is shared.
-
-Who can take part:
-
-- Licensed tradespeople, and trainees / recent graduates aged 18+
-- Proper safety gear, with safety supervision staying with the school or employer
-- Participants are paid — details on application, contact us
-
-Your say, throughout:
-
-- Signed releases from you, your employer and the site owner before filming
-- You can stop recording at any time
-- You can ask for a clip to be deleted — requests go to Helo
-
-Schools and contractors: if you run a programme or employ licensed techs and want to hear more, contact Troy.
-
-## What the finished format looks like
-
-First-person recording — example format. Head-worn camera, hands, tools and steps in view, video only, no audio.
-
-Example of the finished format — not Helo footage. Helo has not filmed its own clips yet. This section shows the kind of first-person recording and labelling Helo will deliver. When a licensed sample is ready, it will replace this placeholder.
-
-No clip on this page is presented as Helo's own work, and no school is shown as a filming site.
-
-## Contact
-
-For pilot enquiries from AI labs and robotics teams, and for filming enquiries from schools, contractors and technicians:
+We're working with a small group of contractors on early access. Tell us about your team and the jobs where you'd want help most.
 
 Troy Rosales — troyarosales1@gmail.com
 
-Troy is the operating contact for Helo.
-
 ---
 
-Helo — a project of Coffee Creek Capital LLC. © 2026 Helo.
+© 2026 Helo Demo Inc. All rights reserved.
