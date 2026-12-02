@@ -160,6 +160,8 @@ module.exports = async (req, res) => {
       headers: {
         Authorization: 'Bearer ' + token,
         'x-api-version': API_VERSION,
+        'x-vercel-blob-access': 'private',
+        'x-add-random-suffix': '0',
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(record, null, 2),
