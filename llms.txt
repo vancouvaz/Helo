@@ -11,7 +11,7 @@ Helo Demo Inc. Helo is in development and working with a small group of contract
 - [How it works](https://helo-vancouvazs-projects.vercel.app/#how-it-works): What we're building — step-by-step job guidance and work checks
 - [Trained on real work](https://helo-vancouvazs-projects.vercel.app/#how-its-built): How the tools are built, and a sample video
 - [Who it's for](https://helo-vancouvazs-projects.vercel.app/#who-its-for): Built for trade contractors — electrical, HVAC, and plumbing
-- [Early access](https://helo-vancouvazs-projects.vercel.app/#early-access): Help shape the first version, contact Troy Rosales
+- [Early access](https://helo-vancouvazs-projects.vercel.app/#early-access): Help shape the first version — fill in the intake form on the site; the team reaches out with next steps. Prefer email? Troy Rosales, troyarosales1@gmail.com
 - [Helo — full text](https://helo-vancouvazs-projects.vercel.app/llms-full.txt): The full text of this site in Markdown
 - [Helo on GitHub](https://github.com/vancouvaz/Helo): The public source code for this site
 

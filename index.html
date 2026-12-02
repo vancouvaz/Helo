@@ -166,8 +166,64 @@
       <div class="wrap contact-box">
         <h2>Help shape the first version</h2>
         <p>We&rsquo;re working with a small group of contractors on early access. Tell us about your team and the jobs where you&rsquo;d want help most.</p>
-        <p class="contact-name">Troy Rosales</p>
-        <p><a class="btn btn-primary" href="mailto:troyarosales1@gmail.com">troyarosales1@gmail.com</a></p>
+        <form id="intake-form" class="intake-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="intake-name">Name *</label>
+              <input id="intake-name" name="name" type="text" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="intake-company">Company *</label>
+              <input id="intake-company" name="company" type="text" autocomplete="organization" required maxlength="150">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="intake-email">Work email *</label>
+              <input id="intake-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            </div>
+            <div class="form-field">
+              <label for="intake-phone">Phone</label>
+              <input id="intake-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="intake-trade">Trade *</label>
+              <select id="intake-trade" name="trade" required>
+                <option value="" selected>Choose a trade</option>
+                <option>Electrical</option>
+                <option>HVAC</option>
+                <option>Plumbing</option>
+                <option>Multiple trades</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="intake-team-size">Team size</label>
+              <select id="intake-team-size" name="team_size">
+                <option value="" selected>Choose a team size</option>
+                <option>1-5</option>
+                <option>6-20</option>
+                <option>21-50</option>
+                <option>50+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="intake-jobs">Which jobs would you want help with most? *</label>
+            <textarea id="intake-jobs" name="jobs" rows="4" required maxlength="2000" placeholder="Panel upgrades, service calls, &hellip;"></textarea>
+          </div>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="intake-website">Website</label>
+            <input id="intake-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error" id="intake-error" role="alert" hidden></p>
+          <button class="btn btn-primary" id="intake-submit" type="submit">Request early access</button>
+        </form>
+        <div class="intake-success" id="intake-success" hidden>
+          <p class="intake-success-title">Thanks &mdash; we&rsquo;ll reach out with next steps.</p>
+        </div>
+        <p class="note">Prefer email? <a href="mailto:troyarosales1@gmail.com">Troy Rosales, troyarosales1@gmail.com</a></p>
       </div>
     </section>
   </main>
@@ -231,6 +287,61 @@
       } else {
         document.querySelectorAll('.reveal').forEach(function (el) {
           el.classList.add('visible');
+        });
+      }
+
+      /* Early-access intake form — POSTs to /api/intake, then shows a
+         confirmation. The team reaches out with next steps. */
+      var form = document.getElementById('intake-form');
+      if (form) {
+        var submitBtn = document.getElementById('intake-submit');
+        var errorBox = document.getElementById('intake-error');
+        var successBox = document.getElementById('intake-success');
+        var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        function showError(msg) {
+          errorBox.textContent = msg;
+          errorBox.hidden = false;
+        }
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          errorBox.hidden = true;
+          var data = {
+            name: document.getElementById('intake-name').value.trim(),
+            company: document.getElementById('intake-company').value.trim(),
+            email: document.getElementById('intake-email').value.trim(),
+            phone: document.getElementById('intake-phone').value.trim(),
+            trade: document.getElementById('intake-trade').value,
+            team_size: document.getElementById('intake-team-size').value,
+            jobs: document.getElementById('intake-jobs').value.trim(),
+            website: document.getElementById('intake-website').value
+          };
+          if (!data.name) { showError('Please enter your name.'); return; }
+          if (!data.company) { showError('Please enter your company.'); return; }
+          if (!emailRe.test(data.email)) { showError('Please enter a valid work email.'); return; }
+          if (!data.trade) { showError('Please choose a trade.'); return; }
+          if (!data.jobs) { showError('Please tell us which jobs you would want help with most.'); return; }
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+          fetch('/api/intake', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          }).then(function (resp) {
+            return resp.json().catch(function () { return { ok: false }; });
+          }).then(function (result) {
+            if (result && result.ok) {
+              form.hidden = true;
+              successBox.hidden = false;
+            } else {
+              showError((result && result.error) || 'Something went wrong. Please try again, or email Troy instead.');
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Request early access';
+            }
+          }).catch(function () {
+            showError('Something went wrong. Please try again, or email Troy instead.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Request early access';
+          });
         });
       }
     })();
