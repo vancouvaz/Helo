@@ -14,6 +14,10 @@ Early access for electrical, HVAC, and plumbing teams.
 - Quality varies from job to job: The same task gets done differently depending on who's on site.
 - Mistakes show up later: A missed step turns into a callback, a failed inspection, or a safety issue.
 
+## Why we're building this
+
+Most of what makes a great technician great lives in their head and their hands, not in a manual. When experienced techs retire or move on, that know-how leaves with them. We're building Helo to capture how the best techs actually do the work — and turn it into tools that help every tech on the crew do the job right the first time.
+
 ## What we're building
 
 Tools that put your best technician's know-how in every tech's hands.
@@ -34,7 +38,7 @@ Our tools learn from first-person video of skilled trades work, showing what the
 
 Everyone filmed signs a consent and release form, and faces and personal details are blurred or removed.
 
-Watch an example: a sample video opens on request. Caption: "Illustrative framing sample". Sample footage from Robots Dream (POV Residential Framing), CC-BY-NC-4.0 — an illustrative sample, not Helo's own work.
+Watch an example: a sample video opens on request.
 
 ## Built for trade contractors
 

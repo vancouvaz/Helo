@@ -210,6 +210,20 @@ a:focus-visible, button:focus-visible {
 .note { color: var(--muted); font-size: 0.98rem; }
 .note a { font-weight: 600; }
 
+/* Why we're building this — light gray band between the problem and the build */
+.section-why {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.why-text {
+  margin: 0;
+  font-size: 1.16rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
 /* Cards — flat, bordered, on warm gray */
 .cards {
   display: grid;

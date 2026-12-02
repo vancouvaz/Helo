@@ -7,6 +7,7 @@ Helo Demo Inc. Helo is in development and working with a small group of contract
 ## Pages
 
 - [Helo — home](https://helo-vancouvazs-projects.vercel.app/): Tools for the skilled trades, built from how skilled work really gets done
+- [Why we're building this](https://helo-vancouvazs-projects.vercel.app/#why): Why Helo exists — skilled know-how lives in people's heads and hands, not in manuals
 - [How it works](https://helo-vancouvazs-projects.vercel.app/#how-it-works): What we're building — step-by-step job guidance and work checks
 - [Trained on real work](https://helo-vancouvazs-projects.vercel.app/#how-its-built): How the tools are built, and a sample video
 - [Who it's for](https://helo-vancouvazs-projects.vercel.app/#who-its-for): Built for trade contractors — electrical, HVAC, and plumbing
