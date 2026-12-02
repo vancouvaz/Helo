@@ -246,6 +246,29 @@
 
   <script>
     (function () {
+      /* Keep the address bar clean: anchor links scroll to their section
+         without putting a #fragment in the URL. */
+      function cleanUrl() {
+        if (window.history && history.replaceState) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+      function scrollToSection(id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        cleanUrl();
+      }
+      /* If someone arrives at /#how-it-works, strip the hash without reloading. */
+      if (window.location.hash) cleanUrl();
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href').slice(1);
+          if (!id) return;
+          e.preventDefault();
+          scrollToSection(id);
+        });
+      });
+
       var modal = document.getElementById('video-modal');
       var video = document.getElementById('sample-video');
       var openBtn = document.getElementById('watch-example-btn');
