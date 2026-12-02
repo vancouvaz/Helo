@@ -355,12 +355,12 @@
               form.hidden = true;
               successBox.hidden = false;
             } else {
-              showError((result && result.error) || 'Something went wrong. Please try again, or email Troy instead.');
+              showError((result && result.error) || 'Something went wrong. Please try again.');
               submitBtn.disabled = false;
               submitBtn.textContent = 'Request early access';
             }
           }).catch(function () {
-            showError('Something went wrong. Please try again, or email Troy instead.');
+            showError('Something went wrong. Please try again.');
             submitBtn.disabled = false;
             submitBtn.textContent = 'Request early access';
           });

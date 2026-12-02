@@ -3,7 +3,12 @@
    no Blockaid copy, logos, images, or brand assets):
    Inter grotesque, warm near-black + warm gray, one loud accent (#FF4500),
    dark hero with alternating dark/light sections, flat bordered cards,
-   sharp utilitarian geometry. */
+   sharp utilitarian geometry.
+   Layering/depth in the spirit of predicate.io (structure only — layered
+   hero visual, overlapping panels, gradient glows, floating cards, soft
+   shadows; no Predicate copy, logos, images, brand assets, or code):
+   stacked offset layers behind panels, gradient washes, deep shadows,
+   sections that overlap slightly. Pure CSS/SVG, no new assets. */
 :root {
   --ink: #1e1e1c;
   --ink-2: #292923;
@@ -25,6 +30,10 @@
   --radius-lg: 12px;
   --shadow-sm: 0 1px 2px rgba(30, 30, 28, 0.06);
   --shadow-md: 0 8px 24px rgba(30, 30, 28, 0.10);
+  --shadow-lg: 0 1px 2px rgba(30, 30, 28, 0.06), 0 16px 40px rgba(30, 30, 28, 0.14);
+  --shadow-xl: 0 2px 4px rgba(30, 30, 28, 0.08), 0 24px 56px rgba(30, 30, 28, 0.22);
+  --shadow-dark-lg: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 8px 20px rgba(255, 69, 0, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -65,6 +74,7 @@ a:focus-visible, button:focus-visible {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-dark);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   z-index: 10;
 }
 .header-inner {
@@ -111,13 +121,37 @@ a:focus-visible, button:focus-visible {
 }
 .nav-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 
-/* Hero — dark, oversized headline */
+/* Hero — dark, oversized headline, layered with gradient glows behind
+   the content (Predicate-style depth: glow washes + a floating panel) */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: 120px 0 104px;
   background: var(--bg-dark);
   color: #fff;
   border-bottom: 1px solid var(--line-dark);
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  right: -160px;
+  top: -240px;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.26), transparent 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: -180px;
+  bottom: -280px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.07), transparent 65%);
+  pointer-events: none;
+}
+.hero > .wrap { position: relative; z-index: 1; }
 .eyebrow {
   display: inline-block;
   margin: 0 0 22px;
@@ -136,6 +170,7 @@ a:focus-visible, button:focus-visible {
   max-width: 16ch;
   text-wrap: balance;
   color: #fff;
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.45);
 }
 .lede {
   margin: 0 0 14px;
@@ -156,14 +191,15 @@ a:focus-visible, button:focus-visible {
   font-size: 0.98rem;
   line-height: 1.2;
   border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
 }
 .btn-primary {
   background: var(--accent);
   color: #fff;
+  box-shadow: var(--shadow-glow);
 }
-.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); color: #fff; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255, 69, 0, 0.4); }
 .btn-secondary {
   border-color: #4a4a40;
   color: #fff;
@@ -171,13 +207,32 @@ a:focus-visible, button:focus-visible {
 }
 .btn-secondary:hover { border-color: #fff; color: #fff; }
 
-/* Sections — light, with dark alternation */
-.section { padding: 96px 0; }
+/* Sections — light, with dark alternation; each section carries a soft
+   gradient wash behind its content so bands feel layered, not flat */
+.section { position: relative; padding: 96px 0; }
+.section > .wrap { position: relative; z-index: 1; }
+/* Light sections: faint top wash */
+.section:not(.section-dark):not(.section-why)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px 240px at 50% 0%, rgba(30, 30, 28, 0.05), transparent 70%);
+  pointer-events: none;
+}
 .section-dark {
   background: var(--bg-dark-2);
   color: #fff;
   border-top: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
+  box-shadow: inset 0 24px 48px rgba(0, 0, 0, 0.25), inset 0 -24px 48px rgba(0, 0, 0, 0.25);
+}
+/* Dark sections: warm orange glow wash at the top */
+.section-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px 300px at 50% 0%, rgba(255, 69, 0, 0.12), transparent 70%);
+  pointer-events: none;
 }
 .section-dark h2 { color: #fff; }
 .section-dark .section-intro { color: #c9c9bf; }
@@ -210,18 +265,38 @@ a:focus-visible, button:focus-visible {
 .note { color: var(--muted); font-size: 0.98rem; }
 .note a { font-weight: 600; }
 
-/* Why we're building this — light gray band between the problem and the build */
+/* Why we're building this — light gray band between the problem and the build.
+   The text floats as a white card that overlaps the band's top edge, with a
+   soft orange backing layer offset behind it (stacked-card depth). */
 .section-why {
   background: var(--bg-alt);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  padding: 48px 0 96px;
 }
 .why-text {
-  margin: 0;
+  position: relative;
+  z-index: 2;
+  margin: -64px 0 0;
+  padding: 36px;
   font-size: 1.16rem;
   line-height: 1.65;
   color: var(--ink);
   max-width: 64ch;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.why-text::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(10px, 10px);
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 69, 0, 0.25);
+  border-radius: var(--radius-lg);
+  z-index: -1;
 }
 
 /* Cards — flat, bordered, on warm gray */
@@ -231,11 +306,25 @@ a:focus-visible, button:focus-visible {
   gap: 20px;
 }
 .card {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 30px 28px;
   background: #fff;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--accent), rgba(255, 69, 0, 0));
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .card h3 { margin-bottom: 10px; font-size: 1.14rem; }
 .card p { margin: 0; color: var(--muted); font-size: 0.99rem; line-height: 1.65; }
 
@@ -294,14 +383,26 @@ a:focus-visible, button:focus-visible {
   max-width: 66ch;
 }
 
-/* Contact — dark panel with accent CTA */
+/* Contact — dark panel with accent CTA, layered over a warm glow */
 .contact-box {
+  position: relative;
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: 56px 52px;
   background: var(--bg-dark);
   color: #e4e4dc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 32px 64px rgba(30, 30, 28, 0.35);
+  overflow: hidden;
 }
+.contact-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(600px 220px at 85% 0%, rgba(255, 69, 0, 0.16), transparent 60%);
+  pointer-events: none;
+}
+.contact-box > * { position: relative; z-index: 1; }
 .contact-box h2 { margin-top: 0; color: #fff; }
 .contact-box p { color: #c9c9bf; max-width: 62ch; }
 .contact-box .note { color: #a8a89e; }
@@ -395,6 +496,8 @@ a:focus-visible, button:focus-visible {
   justify-content: center;
   padding: 20px;
   background: rgba(30, 30, 28, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .video-modal-inner {
   position: relative;
@@ -426,7 +529,9 @@ a:focus-visible, button:focus-visible {
   color: var(--faint);
 }
 
-/* Hero visual — Blockaid-style animated job flow (original, pure CSS) */
+/* Hero visual — Blockaid-style animated job flow (original, pure CSS),
+   now floating on layered shadows + a warm glow, like a product panel
+   floating over the hero (Predicate-style depth) */
 .hero-visual {
   margin-top: 56px;
   background: var(--bg-dark-2);
@@ -435,6 +540,7 @@ a:focus-visible, button:focus-visible {
   padding: 18px 22px 22px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 80px rgba(255, 69, 0, 0.08);
 }
 .hero-visual::before {
   content: "";
@@ -581,11 +687,25 @@ a:focus-visible, button:focus-visible {
   margin-bottom: 36px;
 }
 .feature-block {
+  position: relative;
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: 30px 28px;
-  background: var(--bg-dark);
+  background: linear-gradient(180deg, #2e2e2a, var(--bg-dark));
+  box-shadow: var(--shadow-dark-lg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.feature-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--accent), rgba(255, 69, 0, 0));
+}
+.feature-block:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 56px rgba(0, 0, 0, 0.55); }
 .feature-block h3 { margin: 14px 0 10px; }
 .feature-block p { margin: 0; color: #c9c9bf; font-size: 0.99rem; line-height: 1.65; }
 .feature-icon {
@@ -597,13 +717,25 @@ a:focus-visible, button:focus-visible {
   border-radius: 8px;
   background: var(--accent-soft);
   color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 69, 0, 0.2);
 }
 .feature-icon svg { width: 24px; height: 24px; }
 
-/* Video preview thumbnail (Section 4) — visible, click opens the modal */
-.video-preview { margin: 36px 0 0; }
+/* Video preview thumbnail (Section 4) — visible, click opens the modal.
+   Layered: an offset orange-tinted frame sits behind the thumbnail, so
+   the video floats over the section like a stacked card. */
+.video-preview { position: relative; margin: 36px 0 0; }
+.video-preview::before {
+  content: "";
+  position: absolute;
+  inset: 18px -14px -14px 14px;
+  background: linear-gradient(135deg, rgba(255, 69, 0, 0.22), rgba(255, 69, 0, 0.05));
+  border: 1px solid rgba(255, 69, 0, 0.25);
+  border-radius: var(--radius-lg);
+}
 .video-thumb {
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   padding: 0;
@@ -612,6 +744,7 @@ a:focus-visible, button:focus-visible {
   overflow: hidden;
   cursor: pointer;
   background: var(--bg-dark);
+  box-shadow: var(--shadow-xl);
 }
 .video-thumb img {
   display: block;
@@ -636,7 +769,7 @@ a:focus-visible, button:focus-visible {
   color: #fff;
   font-size: 1.5rem;
   padding-left: 4px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.22);
   transition: background 0.15s ease, transform 0.15s ease;
 }
 .video-thumb:hover .video-play { background: var(--accent-dark); transform: translate(-50%, -50%) scale(1.06); }
@@ -671,6 +804,11 @@ a:focus-visible, button:focus-visible {
   .actions .btn { flex: 1 1 auto; text-align: center; }
   .contact-box { padding: 36px 24px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
+  .section-why { padding-top: 32px; }
+  .why-text { margin-top: -48px; padding: 28px 24px; }
+  .why-text::after { transform: translate(8px, 8px); }
+  .video-preview::before { inset: 14px -8px -8px 8px; }
+  .hero::before, .hero::after { width: 360px; height: 360px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -678,4 +816,6 @@ a:focus-visible, button:focus-visible {
   .flow-node, .flow-pulse, .flow-scan::after, .hv-live-dot { animation: none !important; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .video-thumb img { transition: none; }
+  .card, .feature-block, .btn-primary { transition: none; }
+  .card:hover, .feature-block:hover, .btn-primary:hover { transform: none; }
 }

@@ -182,7 +182,7 @@ module.exports = async (req, res) => {
 
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) {
-    send(res, 500, headers, { ok: false, error: 'Intake is unavailable right now. Please email Troy instead.' });
+    send(res, 500, headers, { ok: false, error: 'Intake is unavailable right now. Please try again later.' });
     return;
   }
 
