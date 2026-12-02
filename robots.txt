@@ -3,6 +3,8 @@
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /api/
 
 # OpenAI — training crawler, search indexer, and user-initiated fetches
 User-agent: GPTBot

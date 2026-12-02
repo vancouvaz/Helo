@@ -3,6 +3,16 @@
 // Stores one JSON file per submission in the private Vercel Blob store
 // "helo-intake" using BLOB_READ_WRITE_TOKEN. No external dependencies.
 // Accepts POST JSON only, validates server-side, never logs secrets.
+//
+// Email notifications (optional, inactive until configured):
+// If RESEND_API_KEY is set, one email is sent per recipient via the Resend
+// API — one email per recipient — so neither recipient sees the other.
+// Sender is an alias, "Helo Early Access", from the address in RESEND_FROM
+// (default hello@helo-demo.com — provisional: there is no custom domain yet,
+// so the sender domain must be verified in Resend before mail will send).
+// The submitter is NEVER emailed. If sending fails, the submission is still
+// stored and the visitor still gets {ok:true}; the error is only logged
+// server-side (status only, no submission data).
 'use strict';
 
 const crypto = require('crypto');
@@ -18,6 +28,46 @@ const TRADES = ['Electrical', 'HVAC', 'Plumbing', 'Multiple trades'];
 const TEAM_SIZES = ['1-5', '6-20', '21-50', '50+'];
 const MAX_BODY_BYTES = 20 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Notification recipients — one separate email each, so neither sees the other.
+const NOTIFY_EMAILS = ['nicholasbucovaz@gmail.com', 'troyarosales1@gmail.com'];
+const NOTIFY_FROM = process.env.RESEND_FROM || 'Helo Early Access <hello@helo-demo.com>';
+
+async function sendNotifications(record) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return; // email not configured yet — submission still counts
+  const subject = 'New Helo early-access intake \u2014 ' + record.company;
+  const text = [
+    'A new early-access intake came in on the Helo site.',
+    '',
+    'Submitted: ' + record.submitted_at,
+    'Name: ' + record.name,
+    'Company: ' + record.company,
+    'Email: ' + record.email,
+    'Phone: ' + (record.phone || '(not given)'),
+    'Trade: ' + record.trade,
+    'Team size: ' + (record.team_size || '(not given)'),
+    'Jobs they want help with most:',
+    record.jobs,
+  ].join('\n');
+  for (const to of NOTIFY_EMAILS) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + apiKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ from: NOTIFY_FROM, to: [to], subject: subject, text: text }),
+      });
+      if (!res.ok) {
+        console.error('intake email failed for recipient, status', res.status);
+      }
+    } catch (err) {
+      console.error('intake email failed:', err && err.message ? err.message : 'unknown error');
+    }
+  }
+}
 
 function corsHeaders(req) {
   const origin = req.headers.origin || '';
@@ -174,6 +224,10 @@ module.exports = async (req, res) => {
     send(res, 500, headers, { ok: false, error: 'Something went wrong. Please try again.' });
     return;
   }
+
+  // Notify the two recipients (if email is configured). A failure here never
+  // fails the submission — the record is already stored.
+  await sendNotifications(record);
 
   send(res, 201, headers, { ok: true });
 };

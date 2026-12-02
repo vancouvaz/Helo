@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Helo — Intake dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dash { background: #1e1e1c; color: #e4e4dc; min-height: 100vh; }
+    .dash .wrap { max-width: 960px; }
+    .dash h1 { color: #fff; font-size: 1.9rem; letter-spacing: -0.03em; margin: 0 0 8px; }
+    .dash p { color: #a8a89e; }
+    .dash a { color: #ff7a3d; }
+    .dash-head { padding: 40px 0 24px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .dash-card { background: #292923; border: 1px solid #3b3b33; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+    .dash-card h2 { color: #fff; font-size: 1.1rem; margin: 0 0 16px; }
+    .dash-card label { display: block; margin-bottom: 7px; font-size: 0.92rem; font-weight: 600; color: #fff; }
+    .dash-card input { display: block; width: 100%; max-width: 360px; padding: 12px 14px; border: 1px solid #3b3b33; border-radius: 8px; background: #1e1e1c; color: #fff; font: inherit; font-size: 0.98rem; }
+    .dash-card input:focus { outline: none; border-color: #ff4500; box-shadow: 0 0 0 1px #ff4500; }
+    .dash-error { color: #ffb3a7; margin: 12px 0 0; }
+    .dash-error[hidden] { display: none; }
+    .sub { background: #292923; border: 1px solid #3b3b33; border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
+    .sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sub-name { color: #fff; font-weight: 700; font-size: 1.08rem; }
+    .sub-company { color: #c9c9bf; font-weight: 600; }
+    .sub-time { color: #a8a89e; font-size: 0.88rem; }
+    .sub-status { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+    .sub-status.new { background: #ff4500; color: #fff; }
+    .sub-status.contacted { background: #3b3b33; color: #c9c9bf; }
+    .sub-fields { margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 0.95rem; }
+    .sub-fields dt { color: #a8a89e; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .sub-fields dd { margin: 2px 0 0; color: #e4e4dc; overflow-wrap: anywhere; }
+    .sub-fields .full { grid-column: 1 / -1; }
+    .sub-fields dd.jobs { white-space: pre-wrap; }
+    .sub-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-small { padding: 9px 16px; font-size: 0.9rem; }
+    .btn-ghost { border: 1px solid #4a4a40; color: #fff; background: transparent; }
+    .btn-ghost:hover { border-color: #fff; }
+    .dash-empty { color: #a8a89e; }
+    @media (max-width: 720px) { .sub-fields { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="dash">
+  <main class="wrap">
+    <div class="dash-head">
+      <div>
+        <h1>Intake dashboard</h1>
+        <p>Early-access submissions, newest first. Private — not linked from the site.</p>
+      </div>
+      <button class="btn btn-ghost btn-small" id="dash-logout" type="button" hidden>Sign out</button>
+    </div>
+
+    <section class="dash-card" id="dash-login-card">
+      <h2>Sign in</h2>
+      <form id="dash-login-form">
+        <label for="dash-passcode">Passcode</label>
+        <input id="dash-passcode" name="passcode" type="password" autocomplete="current-password" required>
+        <p class="dash-error" id="dash-login-error" role="alert" hidden></p>
+        <div style="margin-top:16px">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dash-list" hidden>
+      <div style="margin-bottom:16px">
+        <button class="btn btn-ghost btn-small" id="dash-refresh" type="button">Refresh</button>
+        <span id="dash-count" style="color:#a8a89e; margin-left:12px"></span>
+      </div>
+      <p class="dash-error" id="dash-list-error" role="alert" hidden></p>
+      <div id="dash-submissions"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var loginCard = document.getElementById('dash-login-card');
+      var loginForm = document.getElementById('dash-login-form');
+      var loginError = document.getElementById('dash-login-error');
+      var listSection = document.getElementById('dash-list');
+      var listEl = document.getElementById('dash-submissions');
+      var listError = document.getElementById('dash-list-error');
+      var countEl = document.getElementById('dash-count');
+      var logoutBtn = document.getElementById('dash-logout');
+      var refreshBtn = document.getElementById('dash-refresh');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function showLogin(msg) {
+        loginCard.hidden = false;
+        listSection.hidden = true;
+        logoutBtn.hidden = true;
+        if (msg) { loginError.textContent = msg; loginError.hidden = false; }
+      }
+      function render(subs) {
+        listEl.innerHTML = '';
+        countEl.textContent = subs.length + (subs.length === 1 ? ' submission' : ' submissions');
+        if (!subs.length) {
+          var p = document.createElement('p');
+          p.className = 'dash-empty';
+          p.textContent = 'No submissions yet.';
+          listEl.appendChild(p);
+          return;
+        }
+        subs.forEach(function (s) {
+          var card = document.createElement('article');
+          card.className = 'sub';
+          var when = s.submitted_at ? new Date(s.submitted_at).toLocaleString() : '';
+          card.innerHTML =
+            '<div class="sub-head"><div><span class="sub-name">' + esc(s.name) + '</span> &middot; <span class="sub-company">' + esc(s.company) + '</span></div>' +
+            '<span class="sub-status ' + esc(s.status) + '">' + esc(s.status) + '</span></div>' +
+            '<div class="sub-time">' + esc(when) + '</div>' +
+            '<dl class="sub-fields">' +
+            '<div><dt>Email</dt><dd><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></dd></div>' +
+            '<div><dt>Phone</dt><dd>' + esc(s.phone || '(not given)') + '</dd></div>' +
+            '<div><dt>Trade</dt><dd>' + esc(s.trade) + '</dd></div>' +
+            '<div><dt>Team size</dt><dd>' + esc(s.team_size || '(not given)') + '</dd></div>' +
+            '<div class="full"><dt>Jobs they want help with most</dt><dd class="jobs">' + esc(s.jobs) + '</dd></div>' +
+            '</dl>' +
+            '<div class="sub-actions"></div>';
+          var actions = card.querySelector('.sub-actions');
+          var markBtn = document.createElement('button');
+          markBtn.type = 'button';
+          markBtn.className = 'btn btn-primary btn-small';
+          markBtn.textContent = s.status === 'contacted' ? 'Mark as new' : 'Mark as contacted';
+          markBtn.addEventListener('click', function () {
+            markBtn.disabled = true;
+            fetch('/api/submissions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'mark', id: s.id, status: s.status === 'contacted' ? 'new' : 'contacted' })
+            }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+            .then(function (result) {
+              if (result && result.ok) { loadList(); }
+              else { markBtn.disabled = false; alert('Could not save. Please try again.'); }
+            }).catch(function () { markBtn.disabled = false; alert('Could not save. Please try again.'); });
+          });
+          actions.appendChild(markBtn);
+          listEl.appendChild(card);
+        });
+      }
+      function loadList() {
+        listError.hidden = true;
+        return fetch('/api/submissions', { credentials: 'same-origin' })
+          .then(function (r) {
+            if (r.status === 401) { showLogin('Please sign in.'); return null; }
+            return r.json().catch(function () { return { ok: false }; });
+          })
+          .then(function (result) {
+            if (!result) return;
+            if (result.ok) {
+              loginCard.hidden = true;
+              listSection.hidden = false;
+              logoutBtn.hidden = false;
+              render(result.submissions || []);
+            } else {
+              showLogin(result.error || 'Could not load submissions.');
+            }
+          })
+          .catch(function () {
+            listError.textContent = 'Could not load submissions. Please try again.';
+            listError.hidden = false;
+          });
+      }
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginError.hidden = true;
+        var passcode = document.getElementById('dash-passcode').value;
+        fetch('/api/submissions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'login', passcode: passcode })
+        }).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Sign-in failed.' }; }); })
+        .then(function (result) {
+          if (result && result.ok) {
+            document.getElementById('dash-passcode').value = '';
+            loadList();
+          } else {
+            loginError.textContent = (result && result.error) || 'Sign-in failed.';
+            loginError.hidden = false;
+          }
+        }).catch(function () {
+          loginError.textContent = 'Sign-in failed. Please try again.';
+          loginError.hidden = false;
+        });
+      });
+      logoutBtn.addEventListener('click', function () {
+        fetch('/api/submissions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'logout' })
+        }).finally(function () { showLogin(); });
+      });
+      refreshBtn.addEventListener('click', loadList);
+      // If already signed in (cookie present), show the list right away.
+      loadList();
+    })();
+  </script>
+</body>
+</html>
