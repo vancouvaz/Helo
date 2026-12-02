@@ -16,7 +16,7 @@ Early access for electrical, HVAC, and plumbing teams.
 
 ## Why we're building this
 
-Most of what makes a great technician great lives in their head and their hands, not in a manual. When experienced techs retire or move on, that know-how leaves with them. We're building Helo to capture how the best techs actually do the work — and turn it into tools that help every tech on the crew do the job right the first time.
+Most of what makes a great technician great lives in their head and their hands, not in a manual. When experienced techs retire or move on, that know-how leaves with them. We're building Helo to capture how the best techs actually do the work, and turn it into tools that help every tech on the crew do the job right the first time.
 
 ## What we're building
 

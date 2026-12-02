@@ -1,12 +1,12 @@
-# robots.txt for Helo — all crawlers, including AI search and retrieval crawlers, are welcome.
-# llms.txt: https://helo-vancouvazs-projects.vercel.app/llms.txt
+# robots.txt for Helo - all crawlers, including AI search and retrieval crawlers, are welcome.
+# llms.txt: https://helo-app.vercel.app/llms.txt
 
 User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /api/
 
-# OpenAI — training crawler, search indexer, and user-initiated fetches
+# OpenAI - training crawler, search indexer, and user-initiated fetches
 User-agent: GPTBot
 Allow: /
 
@@ -16,7 +16,7 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
-# Anthropic — training crawler, search indexer, and user-initiated fetches
+# Anthropic - training crawler, search indexer, and user-initiated fetches
 User-agent: ClaudeBot
 Allow: /
 
@@ -36,7 +36,7 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# Google — Gemini training / AI features (does not affect Google Search inclusion)
+# Google - Gemini training / AI features (does not affect Google Search inclusion)
 User-agent: Google-Extended
 Allow: /
 
@@ -44,4 +44,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://helo-vancouvazs-projects.vercel.app/sitemap.xml
+Sitemap: https://helo-app.vercel.app/sitemap.xml

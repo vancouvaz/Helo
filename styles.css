@@ -1,10 +1,10 @@
-/* Helo — single-page site. No framework, no build step.
-   Visual design inspired by blockaid.io (layout/typography/color only —
+/* Helo - single-page site. No framework, no build step.
+   Visual design inspired by blockaid.io (layout/typography/color only -
    no Blockaid copy, logos, images, or brand assets):
    Inter grotesque, warm near-black + warm gray, one loud accent (#FF4500),
    dark hero with alternating dark/light sections, flat bordered cards,
    sharp utilitarian geometry.
-   Layering/depth in the spirit of predicate.io (structure only — layered
+   Layering/depth in the spirit of predicate.io (structure only - layered
    hero visual, overlapping panels, gradient glows, floating cards, soft
    shadows; no Predicate copy, logos, images, brand assets, or code):
    stacked offset layers behind panels, gradient washes, deep shadows,
@@ -66,7 +66,7 @@ a:focus-visible, button:focus-visible {
   padding: 0 28px;
 }
 
-/* Header — dark, like Blockaid's nav */
+/* Header - dark, like Blockaid's nav */
 .site-header {
   position: sticky;
   top: 0;
@@ -121,7 +121,7 @@ a:focus-visible, button:focus-visible {
 }
 .nav-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 
-/* Hero — dark, oversized headline, layered with gradient glows behind
+/* Hero - dark, oversized headline, layered with gradient glows behind
    the content (Predicate-style depth: glow washes + a floating panel) */
 .hero {
   position: relative;
@@ -207,7 +207,7 @@ a:focus-visible, button:focus-visible {
 }
 .btn-secondary:hover { border-color: #fff; color: #fff; }
 
-/* Sections — light, with dark alternation; each section carries a soft
+/* Sections - light, with dark alternation; each section carries a soft
    gradient wash behind its content so bands feel layered, not flat */
 .section { position: relative; padding: 96px 0; }
 .section > .wrap { position: relative; z-index: 1; }
@@ -265,7 +265,7 @@ a:focus-visible, button:focus-visible {
 .note { color: var(--muted); font-size: 0.98rem; }
 .note a { font-weight: 600; }
 
-/* Why we're building this — light gray band between the problem and the build.
+/* Why we're building this - light gray band between the problem and the build.
    The text floats as a white card that overlaps the band's top edge, with a
    soft orange backing layer offset behind it (stacked-card depth). */
 .section-why {
@@ -299,7 +299,7 @@ a:focus-visible, button:focus-visible {
   z-index: -1;
 }
 
-/* Cards — flat, bordered, on warm gray */
+/* Cards - flat, bordered, on warm gray */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -383,7 +383,7 @@ a:focus-visible, button:focus-visible {
   max-width: 66ch;
 }
 
-/* Contact — dark panel with accent CTA, layered over a warm glow */
+/* Contact - dark panel with accent CTA, layered over a warm glow */
 .contact-box {
   position: relative;
   border: 1px solid var(--line-dark);
@@ -408,7 +408,7 @@ a:focus-visible, button:focus-visible {
 .contact-box .note { color: #a8a89e; }
 .contact-name { font-size: 1.3rem; font-weight: 700; color: #fff !important; margin-bottom: 10px; }
 
-/* Early-access intake form — dark panel, Blockaid-style */
+/* Early-access intake form - dark panel, Blockaid-style */
 .intake-form { margin-top: 32px; }
 .form-row {
   display: grid;
@@ -475,7 +475,7 @@ a:focus-visible, button:focus-visible {
 }
 .contact-box .note { margin-top: 28px; }
 
-/* Footer — dark */
+/* Footer - dark */
 .site-footer {
   padding: 40px 0 48px;
   background: var(--bg-dark);
@@ -485,7 +485,7 @@ a:focus-visible, button:focus-visible {
 .site-footer p { margin: 0; color: #a8a89e; font-size: 0.95rem; }
 .fine { font-size: 0.9rem; color: var(--faint); }
 
-/* Video modal — hidden until "Watch an example" is clicked */
+/* Video modal - hidden until "Watch an example" is clicked */
 .video-modal[hidden] { display: none; }
 .video-modal {
   position: fixed;
@@ -529,7 +529,7 @@ a:focus-visible, button:focus-visible {
   color: var(--faint);
 }
 
-/* Hero visual — Blockaid-style animated job flow (original, pure CSS),
+/* Hero visual - Blockaid-style animated job flow (original, pure CSS),
    now floating on layered shadows + a warm glow, like a product panel
    floating over the hero (Predicate-style depth) */
 .hero-visual {
@@ -679,7 +679,7 @@ a:focus-visible, button:focus-visible {
   100% { width: 100%; }
 }
 
-/* Feature blocks — Blockaid-style icon cards in the dark section */
+/* Feature blocks - Blockaid-style icon cards in the dark section */
 .feature-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -721,7 +721,7 @@ a:focus-visible, button:focus-visible {
 }
 .feature-icon svg { width: 24px; height: 24px; }
 
-/* Video preview thumbnail (Section 4) — visible, click opens the modal.
+/* Video preview thumbnail (Section 4) - visible, click opens the modal.
    Layered: an offset orange-tinted frame sits behind the thumbnail, so
    the video floats over the section like a stacked card. */
 .video-preview { position: relative; margin: 36px 0 0; }

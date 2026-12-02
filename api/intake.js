@@ -1,4 +1,4 @@
-// Helo early-access intake — POST /api/intake
+// Helo early-access intake - POST /api/intake
 //
 // Stores one JSON file per submission in the private Vercel Blob store
 // "helo-intake" using BLOB_READ_WRITE_TOKEN. No external dependencies.
@@ -6,9 +6,9 @@
 //
 // Email notifications (optional, inactive until configured):
 // If RESEND_API_KEY is set, one email is sent per recipient via the Resend
-// API — one email per recipient — so neither recipient sees the other.
+// API - one email per recipient - so neither recipient sees the other.
 // Sender is an alias, "Helo Early Access", from the address in RESEND_FROM
-// (default hello@helo-demo.com — provisional: there is no custom domain yet,
+// (default hello@helo-demo.com - provisional: there is no custom domain yet,
 // so the sender domain must be verified in Resend before mail will send).
 // The submitter is NEVER emailed. If sending fails, the submission is still
 // stored and the visitor still gets {ok:true}; the error is only logged
@@ -29,14 +29,18 @@ const TEAM_SIZES = ['1-5', '6-20', '21-50', '50+'];
 const MAX_BODY_BYTES = 20 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Notification recipients — one separate email each, so neither sees the other.
-const NOTIFY_EMAILS = ['nicholasbucovaz@gmail.com', 'troyarosales1@gmail.com'];
+// Notification recipients - set NOTIFY_EMAILS (comma-separated) as an env var
+// on the Vercel project. No personal addresses are hardcoded in this file.
+const NOTIFY_EMAILS = (process.env.NOTIFY_EMAILS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const NOTIFY_FROM = process.env.RESEND_FROM || 'Helo Early Access <hello@helo-demo.com>';
 
 async function sendNotifications(record) {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return; // email not configured yet — submission still counts
-  const subject = 'New Helo early-access intake \u2014 ' + record.company;
+  if (!apiKey || NOTIFY_EMAILS.length === 0) return; // email not configured yet - submission still counts
+  const subject = 'New Helo early-access intake - ' + record.company;
   const text = [
     'A new early-access intake came in on the Helo site.',
     '',
@@ -225,8 +229,8 @@ module.exports = async (req, res) => {
     return;
   }
 
-  // Notify the two recipients (if email is configured). A failure here never
-  // fails the submission — the record is already stored.
+  // Notify the recipients (if email is configured). A failure here never
+  // fails the submission - the record is already stored.
   await sendNotifications(record);
 
   send(res, 201, headers, { ok: true });

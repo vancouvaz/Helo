@@ -1,4 +1,4 @@
-// Helo intake dashboard API — /api/submissions
+// Helo intake dashboard API - /api/submissions
 //
 // Private. All routes require the shared passcode, set as the
 // Vercel env var DASHBOARD_PASSCODE. If that var is unset, every route
